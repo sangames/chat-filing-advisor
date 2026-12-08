@@ -1,8 +1,8 @@
 # chat-organizer
 
-Turn selected AI conversations into Projects you can resume. Review a filing plan, generate Project instructions and a source-linked context brief, then use a Navigator chat to find past decisions.
+Review an existing AI conversation's title, Project destination, and proposed Project context, then use a Navigator chat to find past decisions.
 
-Every chat has one proposed home and can be referenced from multiple Projects. Unclear chats can stay in Recents and remain searchable. You apply the filing plan in your account.
+Each chat can have one home, with optional references from selected Projects. Chats left in Recents or their current location remain searchable.
 
 ## Install
 
@@ -14,10 +14,15 @@ Every chat has one proposed home and can be referenced from multiple Projects. U
 
 There is no separate API key or server. Each host processes the input you supply under its own account limits and settings.
 
+The Codex package runs in Codex. This repository has no separate ChatGPT web package, and none of the packages includes a dedicated native filing adapter.
+
 ## Try it
 
-1. Attach or paste [synthetic conversations](demo/chats.md) and ask to organize them **by content**. You can also supply only titles and choose **by title**.
-2. Review and approve the plan. Save the generated context briefs and index. Paste instructions into Project settings and use the filing report to move the chats yourself.
-3. Start a Navigator chat with the same skill or Gem and point it to the saved index, or attach or paste the index. Ask “What did we decide to store for tool arguments?” and compare the answer with the cited chats.
+1. Open the conversation in its original app and invoke Chat Organizer if available there. Otherwise supply a title, transcript, or export in a supported package. Review the current and proposed titles and the visible Project list. Supply the Project list if the host cannot read it.
+2. Choose the title and destination independently. Keeping the current location still allows a rename. Choose any secondary references and edit, approve, or skip each proposed Project update. Confirm the resulting plan before any changes are attempted. Choose **Ignore this chat** at invocation or at the final preview to exit immediately and preserve the chat, Projects, and index as they are.
+3. Review the result of each action. The packages share instructions and rely on capabilities available in the session. If an action is unavailable, choose whether to proceed manually. After you opt in, the skill provides exact steps and records them as pending. Verify the result in the original app and reconcile the Navigator index after manual filing.
+4. Save the index and supply it to a fresh Navigator chat. Ask a question about a past decision and check its cited sources.
 
-See [the demo recording guide](demo/recording.md) for a 90-second walkthrough. Keep real transcripts and generated personal indexes outside the public repository.
+See [the synthetic recording guide](demo/recording.md) for the acceptance walkthrough. A successful local build verifies packaging. Installed-host capabilities and live filing require separate verification. Keep real transcripts and generated personal indexes outside the repository.
+
+See the [DFMEA and synthetic checks](demo/dfmea.md) for failure modes, verification evidence, and remaining host dependencies.
