@@ -1,0 +1,4 @@
+dist/
+navigator-output*/
+__pycache__/
+.DS_Store
