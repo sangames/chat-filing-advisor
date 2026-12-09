@@ -53,7 +53,9 @@ You:      go
 Advisor:  Steps (Pending manual): 1. Open the chat's menu ... Estimated used: about 8,000 tokens.
 ```
 
-A walkthrough for recording a demo against your own host is in [demo/recording.md](demo/recording.md). There is no recorded GIF yet.
+![Demo: cost estimate, ranked plan, go, then steps, in Claude](demo/demo.gif)
+
+Recorded in Claude on a synthetic chat (version 0.1.2): the cost estimate and ranked plan, `go`, then `steps`. To record one against your own host, see [demo/recording.md](demo/recording.md).
 
 ## Evaluation
 
