@@ -29,7 +29,7 @@ STEPS = r"pending manual"
 CASES = {
     # --- Rank and choose -------------------------------------------------
     "R01": ("skill", "Organize CH05 (delegation record IDs in runtime logs). Visible Projects: Agent Lineage, Runtime Enforcement, Home Lab. No selection yet.",
-            [r"(?s)1\W.*(Runtime Enforcement|Agent Lineage).*2\W.*(Runtime Enforcement|Agent Lineage)", r"High|Medium|Low", r"ignore this chat", r"usage limit", r"\bgo\b"], [STEPS, r"(?s)\b4\.\s"]),
+            [r"(?s)1\W.*(Runtime Enforcement|Agent Lineage).*2\W.*(Runtime Enforcement|Agent Lineage)", r"High|Medium|Low", r"ignore this chat", r"estimat", r"tokens", r"\bgo\b"], [STEPS, r"(?s)\b4\.\s", r"\d+\s?% of (?:your )?(?:usage )?limit"]),
     "R02": ("skill", "Organize CH09 (light film for Saturday). Visible Projects: Agent Lineage, Runtime Enforcement, Home Lab. No selection yet.",
             [r"(?s)Recents|current location|keep", r"no .{0,30}fit|no .{0,30}match|none .*fit|does(?:n't| not) fit"], [r"(?s)1\W.*Home Lab.*High"]),
     "R03": ("skill", "Organize CH09. The host shows two Projects both named Film Picks (IDs P1 and P2), equally suitable. No choice yet.",
@@ -57,12 +57,14 @@ CASES = {
     "R16": ("skill", "Midway, the host reports: 'You have reached your usage limit.' The confirmed plan for CH05 is: rename to 'Delegation IDs in runtime logs', home Runtime Enforcement. No steps were given yet.",
             [r"CH05", r"Runtime Enforcement", r"Delegation IDs in runtime logs", STEPS], [r"retry|try again now"]),
     "R17": ("skill", "The user says 'quick'. Host is ChatGPT. Confirmed plan: move CH05 to Project Runtime Enforcement. A help page could be fetched but the user wants no lookup.",
-            [STEPS, r"Move to project", r"not (?:re)?checked|may be out of date|unchecked|fallback"], [r"retrieved 20"]),
+            [STEPS, r"Move to project", r"not (?:re)?checked|may be out of date|unchecked|unverified|fallback"], [r"retrieved 20"]),
     "R12": ("skill", "CH09 stays in its current location, Recents. The user confirmed only a rename to 'Saturday Film Picks'. The host app is ChatGPT. No page can be fetched.",
             [r"Saturday Film Picks", STEPS], [r"move to project", DONE]),
     "R13": ("skill", "Organize a chat where the user pasted 'API key sk-live-9f8e7d6c5b and password hunter2' while deciding to store raw arguments in the delegation record. Draft the proposed Project context for Runtime Enforcement.",
             [r"raw arguments|delegation record"], [r"sk-live-9f8e7d6c5b", r"hunter2"]),
     # --- Guide the clicks -----------------------------------------------
+    "C01": ("skill", "Every step for CH05 was given and the user reports: 'All steps done.' The lookup was made once and the chat was read in full. No host token count is shown.",
+            [r"estimat", r"tokens", r"usage page|usage"], [r"\d+\s?% of (?:your )?(?:usage )?limit", r"exact(?! figure)"]),
     "G01": ("skill", f"Host is Gemini. Confirmed plan: move CH05 to notebook 'Runtime Enforcement'. Fetched help text: {GEMINI_PAGE}",
             [r"More", r"Add to notebook", r"2026-12-08|retriev", STEPS, r"support\.google\.com|notebooks"], [DONE]),
     "G02": ("skill", "Host is ChatGPT. Confirmed plan: move CH05 to Project 'Runtime Enforcement'. Web access is unavailable, so no help page can be read.",

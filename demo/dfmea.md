@@ -20,6 +20,7 @@ Ratings are ordinal estimates before controls. Severity (S): 1 cosmetic, 2 rever
 | R14 | A partial choice ('B is my title') triggers a re-ask, slowing the user | 2/4/2 | A clear choice accepts the rest of the plan and states the assumption | The assumption may not match the user's intent. Steps are only advice |
 | R15 | A long chat is fully requested or silently half-read | 3/3/3 | Read what is visible. One coverage line. Do not ask for the rest | Partial reads can miss topics |
 | R16 | A usage limit cuts the run and the plan is lost or retried | 3/3/3 | One short resume note, no retry | Needs the user to resume |
+| C01 | Cost is hidden, or a made-up percentage of the user's limit is stated | 3/3/4 | Estimate before and after, labeled as an estimate. Never state a percentage. Point to the usage page | The model cannot meter real usage |
 | R17 | The user says quick and a lookup is made anyway | 2/3/2 | Use fallback clicks, labeled unchecked | Fallback may be outdated |
 | R12 | A rename-only choice produces move steps | 4/2/3 | Steps only for the confirmed plan | Host may couple actions |
 | R13 | Secrets or personal data are copied into proposed Project context | 5/3/4 | Omit secrets, credentials, personal data | Detection of unusual secrets |
@@ -51,7 +52,7 @@ This verifies the advice the instructions produce against synthetic input. It do
 
 ## Results
 
-Full run after the speed and usage rewrite, 2026-12-09: **38 PASS, 1 FAIL, 0 BLOCKED**. The one failure (R06) was a correct reply that the pattern missed ("partially visible"). The pattern was widened and R06 then passed on a rerun. Cases: R01-R17, G01-G11, I01, N01-N05, W01-W03, GM1-GM2. `python3 -m unittest demo.test_build`: 4 of 4 pass. Before those fixes, a first run reported 39 of 39 BLOCKED because the harness mistook the skill's own "usage limit" wording for a real limit error. The harness now matches only Codex's actual error message.
+After the cost-estimate change, case C01 was added and R01, R15, R16, R17, C01, I01 and N02 were re-run. Those passed after one check was widened. The last full run, after the speed and usage rewrite on 2026-12-09, was: **38 PASS, 1 FAIL, 0 BLOCKED**. The one failure (R06) was a correct reply that the pattern missed ("partially visible"). The pattern was widened and R06 then passed on a rerun. Cases: R01-R17, G01-G11, I01, N01-N05, W01-W03, GM1-GM2. `python3 -m unittest demo.test_build`: 4 of 4 pass. Before those fixes, a first run reported 39 of 39 BLOCKED because the harness mistook the skill's own "usage limit" wording for a real limit error. The harness now matches only Codex's actual error message.
 
 ## Findings from building the suite
 

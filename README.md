@@ -21,7 +21,7 @@ All four targets use the same shared workflow and the same name. The skill advis
 
 ## How it works
 
-1. **Invoke it on a chat.** It tells you up front that it uses part of your plan's usage limit. Say `quick` to skip the help-page lookup and use built-in fallback clicks.
+1. **Invoke it on a chat.** It first gives a rough token estimate of its own cost and says it counts toward your plan's usage limit. When it finishes it gives a rough figure for what it used. These are estimates. Chat apps do not let the model see your real usage, limit or typical spend, so check your app's usage page for exact numbers. Say `quick` to skip the help-page lookup and use built-in fallback clicks.
 2. **One reply, ranked.** It shows the top matching Projects (or notebooks) with a reason each, plus a recommended plan: title, home, optional references and draft Project instructions.
 3. **You decide in one line.** Reply `go`, `go` with changes (for example `go, title: Home lab`), or `ignore this chat`. A clear choice accepts the rest of the plan. It states what it assumed.
 4. **You get the clicks.** It reads one official help page and gives numbered steps, all **Pending manual**. Tell it what you finished and it marks those **User-reported complete**.

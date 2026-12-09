@@ -46,3 +46,7 @@ Rewritten for an advise-only skill in `demo/dfmea.md` (39 cases). Final live run
 ## 6. Speed and usage update (2026-12-09)
 
 From a real Claude transcript: three turns passed before any clicks, with repeated questions and extra notes. Changes: a usage-limit notice and `quick` option; one plan reply with a `go` shortcut; a clear partial choice accepts the rest of the plan; at most three Medium or High candidates; one page lookup; no index unless asked; a resume note if a usage limit hits. The skill is about one third smaller.
+
+## 7. Cost estimates
+
+The skill states an estimated token cost before it starts and an estimated figure when it ends, labeled as estimates, and never a percentage of the user's limit. It cannot see the user's quota or typical spend. Exact figures come from the host (for example the usage page, or the token count Codex prints). Case C01 covers it.

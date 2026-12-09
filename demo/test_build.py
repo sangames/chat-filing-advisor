@@ -32,7 +32,7 @@ class BuildTests(unittest.TestCase):
             text = (self.dist / name).read_text()
             self.assertIn("Rank", text)
             self.assertIn("ignore this chat", text.lower())
-            self.assertIn("usage limit", text)
+            self.assertIn("Estimated cost", text)
 
     def test_manifests_and_license(self):
         plugin = json.loads((ROOT / "plugins/chat-filing-advisor/.codex-plugin/plugin.json").read_text())
