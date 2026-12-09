@@ -20,7 +20,7 @@ Date: 2026-12-08, updated 2026-12-09. Renamed from "Chat Organizer". The name is
 
 | Host | Artifact | Notes |
 | --- | --- | --- |
-| Claude | `dist/chat-filing-advisor.zip` | Skill upload. Moves are manual unless a browser tool is present and the user confirms. |
+| Claude | `dist/chat-filing-advisor.zip` | Skill upload. Moves are always manual: the skill is told not to use a browser or action tool to change anything, even if the user asks. |
 | Codex | `plugins/chat-filing-advisor` plus marketplace file | Same. Install flow not tested here. |
 | ChatGPT | `dist/chat-filing-advisor-chatgpt.md` | Pasted instructions, not a ChatGPT plugin. |
 | Gemini | `dist/chat-filing-advisor.zip` (Skills upload) and `dist/chat-filing-advisor-gemini.md` (old Gem text) | Gems were replaced by Skills. The maintainer reports the Claude zip uploads and works. The maintainer believes skills cannot be shared with others. The user pastes the chat and notebook names. |
@@ -43,7 +43,7 @@ This shows the instructions behave well on synthetic scenarios. It does not show
 ## 5. Open items
 
 1. Try it in each real app on a throwaway account and compare the clicks with the live UI.
-2. Decide whether to add a browser-agent mode (Claude in Chrome) for hosts that have it. Check OpenAI's and Google's terms first.
+2. (Decided) No browser-agent mode. The skill advises only and is told not to act through a host browser tool.
 3. (Done) MIT copyright holder confirmed as Saminathan S.
 4. Status on 2026-12-09: Anthropic directory submitted, awaiting review. Not added to any ChatGPT marketplace. Gemini: skill upload works for the maintainer; the maintainer believes skills cannot be shared, so each user uploads the zip themselves. OpenAI directory: the portal said "We are not accepting more skills-only submissions at this time" and "Terms of service URL is required." Not listed. Revisit if skills-only submissions reopen, and add `termsOfServiceURL` then. Adding an MCP server only to qualify was rejected: there is no filing action to expose.
 

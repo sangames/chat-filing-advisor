@@ -1,6 +1,6 @@
 {
   "name": "chat-filing-advisor",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Read a chat, rank the Projects or notebooks it fits, and draft a title and Project instructions. Shows the clicks to file it only when you ask. Advises only; you make every change.",
   "author": {
     "name": "Saminathan S"
