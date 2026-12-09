@@ -1,0 +1,18 @@
+{
+  "name": "chat-filing-advisor",
+  "version": "0.1.0",
+  "description": "Read a chat, rank the Projects it fits, and get the exact clicks to file it from the current vendor guide. Advises only.",
+  "author": {
+    "name": "Saminathan S"
+  },
+  "homepage": "https://github.com/sangames/chat-filing-advisor",
+  "repository": "https://github.com/sangames/chat-filing-advisor",
+  "license": "MIT",
+  "keywords": [
+    "projects",
+    "organize",
+    "chat",
+    "filing"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

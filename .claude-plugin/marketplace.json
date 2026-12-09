@@ -1,0 +1,15 @@
+{
+  "name": "chat-filing-advisor-marketplace",
+  "owner": {
+    "name": "Saminathan S"
+  },
+  "plugins": [
+    {
+      "name": "chat-filing-advisor",
+      "source": "./plugins/chat-filing-advisor",
+      "description": "Rank where a chat belongs and get exact filing clicks. Advises only; the user makes every change.",
+      "category": "productivity"
+    }
+  ],
+  "description": "Chat Filing Advisor: rank where a chat belongs and get exact filing clicks."
+}
