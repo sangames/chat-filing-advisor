@@ -15,7 +15,7 @@ Tells you where an AI chat belongs and, if you ask, the menu steps to file it. I
 
 ## What it does not do
 
-- It does not move, rename or edit anything. I found no public API or connector for moving chats in ChatGPT, Claude, Gemini or Codex, so it never claims to. "Browser control" means a tool in your host (for example Claude in Chrome) that lets the model click in a web page. This project does not ship one. If your session has one, the skill may offer to use it, but only for a plan you accepted, and it must report the result as verified or unverified.
+- It does not move, rename or edit anything. I found no public API or connector for moving chats in ChatGPT, Claude, Gemini or Codex, so it never claims to. Some hosts have a browser tool (for example Claude in Chrome) that lets the model click in a web page. This project does not ship one, and the skill is told not to use one to change your account, even if you ask. You make every click.
 - It cannot see your real usage, quota or typical spend. Cost figures are estimates. Your app's usage page has the exact numbers.
 - It has no way to read your other chats. You paste the transcript and, for Gemini, your notebook names. I have not tested whether a Gemini skill can read your notebooks.
 
@@ -27,7 +27,7 @@ Tells you where an AI chat belongs and, if you ask, the menu steps to file it. I
 | Claude (app) | Run `python3 build.py`. In **Customize → Skills → Create skill → Upload a skill**, upload `dist/chat-filing-advisor.zip` and enable it. |
 | Codex | From the repo root run `codex plugin marketplace add "$PWD"`, then install **Chat Filing Advisor** from Plugins. |
 | ChatGPT web | Pasted instructions only: run `python3 build.py`, then paste the contents of `dist/chat-filing-advisor-chatgpt.md` into a chat as a message. This is not a ChatGPT plugin or skill, and it is not in any ChatGPT directory. |
-| Gemini | Gems have been replaced by Skills. Run `python3 build.py`, then in Gemini open Skills, choose Create, then Upload, and upload `dist/chat-filing-advisor.zip` (the same zip as Claude). The maintainer confirmed this works on their own account. I have not verified sharing a skill with other people. The old Gem text is `dist/chat-filing-advisor-gemini.md`. |
+| Gemini | Gems have been replaced by Skills. Run `python3 build.py`, then in Gemini open Skills, choose Create, then Upload, and upload `dist/chat-filing-advisor.zip` (the same zip as Claude). The maintainer confirmed this works on their own account. I believe a skill cannot be shared with other people, so each user uploads the zip themselves. The old Gem text is `dist/chat-filing-advisor-gemini.md`. |
 
 No API key or server. Each host runs it under your own account limits.
 
@@ -82,7 +82,7 @@ Scope: all evaluation uses synthetic chats and runs the shipped instructions in 
 
 ## Privacy and storage
 
-- **Does chat content go anywhere beyond the host model?** Not through this project. It is plain instructions with no server, analytics, scripts or accounts. The chat is processed by the app you run it in (Claude, ChatGPT, Gemini or Codex) under that vendor's own terms. If you ask it to check a help page and your host can browse, the host reads one public page, and your chat is not sent to it. If you accept a plan and your host has a browser tool, that tool acts under the host's rules. See [PRIVACY.md](PRIVACY.md).
+- **Does chat content go anywhere beyond the host model?** Not through this project. It is plain instructions with no server, analytics, scripts or accounts. The chat is processed by the app you run it in (Claude, ChatGPT, Gemini or Codex) under that vendor's own terms. If you ask it to check a help page and your host can browse, the host reads one public page, and your chat is not sent to it. The skill does not use a browser or action tool to change anything. See [PRIVACY.md](PRIVACY.md).
 - **How is the index stored?** It is not. The skill stores nothing. When you ask, it writes a Markdown entry in the chat. You decide whether to save it, for example in a note or file, and you paste it back to use `Navigate: ...`.
 
 ## Disclaimer
