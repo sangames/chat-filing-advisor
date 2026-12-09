@@ -7,6 +7,7 @@ SKILL = ROOT / "plugins/chat-filing-advisor/skills/chat-filing-advisor/SKILL.md"
 CHATGPT_WEB = ROOT / "packaging/chatgpt-web.md"
 GEMINI = ROOT / "packaging/gemini-notebooks.md"
 LICENSE = ROOT / "LICENSE"
+PLUGIN = ROOT / "plugins/chat-filing-advisor"
 
 
 def main():
@@ -29,6 +30,12 @@ def main():
     with ZipFile(destination / "chat-filing-advisor.zip", "w", ZIP_DEFLATED) as package:
         package.write(SKILL, "chat-filing-advisor/SKILL.md")
         package.write(LICENSE, "chat-filing-advisor/LICENSE")
+    # OpenAI submission zip: manifest at the zip root, every referenced file included.
+    with ZipFile(destination / "chat-filing-advisor-openai.zip", "w", ZIP_DEFLATED) as package:
+        package.write(PLUGIN / ".codex-plugin/plugin.json", ".codex-plugin/plugin.json")
+        package.write(SKILL, "skills/chat-filing-advisor/SKILL.md")
+        package.write(PLUGIN / "assets/icon.png", "assets/icon.png")
+        package.write(LICENSE, "LICENSE")
     print("Built:", *sorted(p.name for p in destination.iterdir()))
 
 

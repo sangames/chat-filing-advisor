@@ -3,7 +3,30 @@
   "version": "0.1.0",
   "description": "Read a chat, rank the Projects it fits, file it with references and Project context, and search a source-linked index. Always the user's choice.",
   "license": "MIT",
-  "author": {"name": "Saminathan S"},
-  "keywords": ["organizer", "projects", "chat", "index"],
-  "skills": "./skills/"
+  "author": {
+    "name": "Saminathan S",
+    "url": "https://github.com/sangames"
+  },
+  "keywords": [
+    "organizer",
+    "projects",
+    "chat",
+    "index"
+  ],
+  "skills": "./skills/",
+  "homepage": "https://github.com/sangames/chat-filing-advisor",
+  "repository": "https://github.com/sangames/chat-filing-advisor",
+  "interface": {
+    "displayName": "Chat Filing Advisor",
+    "shortDescription": "Where should this chat live?",
+    "longDescription": "Reads a chat, ranks the Projects or notebooks it fits, and gives exact filing clicks from the vendor's current help page. It advises only: you make every change, and you can ignore any suggestion. Includes a token-cost estimate and an optional searchable index.",
+    "developerName": "Saminathan S",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://github.com/sangames/chat-filing-advisor",
+    "supportURL": "https://github.com/sangames/chat-filing-advisor/issues",
+    "privacyPolicyURL": "https://github.com/sangames/chat-filing-advisor/blob/main/PRIVACY.md",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  }
 }
