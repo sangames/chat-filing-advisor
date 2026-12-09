@@ -27,7 +27,7 @@ Tells you where an AI chat belongs and, if you ask, the menu steps to file it. I
 | Claude (app) | Run `python3 build.py`. In **Customize → Skills → Create skill → Upload a skill**, upload `dist/chat-filing-advisor.zip` and enable it. |
 | Codex | From the repo root run `codex plugin marketplace add "$PWD"`, then install **Chat Filing Advisor** from Plugins. |
 | ChatGPT web | Pasted instructions only: run `python3 build.py`, then paste the contents of `dist/chat-filing-advisor-chatgpt.md` into a chat as a message. This is not a ChatGPT plugin or skill, and it is not in any ChatGPT directory. |
-| Gemini | Gems have been replaced by Skills. Run `python3 build.py`, then in Gemini open Skills, choose Create, then Upload, and upload `dist/chat-filing-advisor.zip` (the same zip as Claude). The maintainer confirmed this works on their own account. I have not verified sharing a skill with other people. The old Gem text is `dist/chat-filing-advisor-gemini.md`. |
+| Gemini | Gems have been replaced by Skills. Run `python3 build.py`, then in Gemini open Skills, choose Create, then Upload, and upload `dist/chat-filing-advisor.zip` (the same zip as Claude). The maintainer confirmed this works on their own account. I believe a skill cannot be shared with other people, so each user uploads the zip themselves. The old Gem text is `dist/chat-filing-advisor-gemini.md`. |
 
 No API key or server. Each host runs it under your own account limits.
 
