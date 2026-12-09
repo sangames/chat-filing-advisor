@@ -41,3 +41,16 @@ class BuildTests(unittest.TestCase):
         src = ROOT / market["plugins"][0]["source"]["path"]
         self.assertTrue((src / ".codex-plugin/plugin.json").exists())
         self.assertIn("MIT License", (ROOT / "LICENSE").read_text())
+
+
+class ClaudePluginTests(unittest.TestCase):
+    def test_claude_manifests(self):
+        plugin_dir = ROOT / "plugins/chat-filing-advisor"
+        plugin = json.loads((plugin_dir / ".claude-plugin/plugin.json").read_text())
+        self.assertEqual(plugin["name"], "chat-filing-advisor")
+        self.assertEqual(plugin["license"], "MIT")
+        self.assertTrue((plugin_dir / ".claude-plugin/icon.png").exists())
+        market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+        entry = market["plugins"][0]
+        self.assertEqual(entry["name"], plugin["name"])
+        self.assertTrue((ROOT / entry["source"] / "skills/chat-filing-advisor/SKILL.md").exists())

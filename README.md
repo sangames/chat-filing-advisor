@@ -12,7 +12,8 @@ Each chat can have one home, with optional references from selected Projects. Ch
 | --- | --- |
 | ChatGPT web (personal Plus) | Run `python3 build.py`. Open an existing ordinary conversation on [chatgpt.com](https://chatgpt.com) and paste the contents of [`dist/chat-filing-advisor-chatgpt.md`](dist/chat-filing-advisor-chatgpt.md) as a message in that conversation. |
 | Codex | From the repository root run `codex plugin marketplace add "$PWD"`. In the desktop app, open Plugins, find **Chat Filing Advisor** in the added marketplace, and install it. Invoke the `chat-filing-advisor` skill from the skill picker. |
-| Claude | Run `python3 build.py`. In **Customize → Skills → Create skill → Upload a skill**, upload `dist/chat-filing-advisor.zip`. Enable the skill. |
+| Claude Code | `/plugin marketplace add sangames/chat-filing-advisor`, then `/plugin install chat-filing-advisor --marketplace sangames/chat-filing-advisor`. |
+| Claude (app) | Run `python3 build.py`. In **Customize → Skills → Create skill → Upload a skill**, upload `dist/chat-filing-advisor.zip`. Enable the skill. |
 | Gemini | Run `python3 build.py`. In Gemini, create a new Gem named **Chat Filing Advisor** and paste the contents of `dist/chat-filing-advisor-gemini.md` into Instructions. Paste a chat and your notebook names into the Gem. It ranks your notebooks and gives you the exact **Add to notebook** steps. |
 
 There is no separate API key or server. Each host processes the input you supply under its own account limits and settings.
