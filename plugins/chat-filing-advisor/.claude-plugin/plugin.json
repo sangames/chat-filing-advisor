@@ -1,7 +1,7 @@
 {
   "name": "chat-filing-advisor",
-  "version": "0.1.2",
-  "description": "Read a chat, rank the Projects it fits, and get the exact clicks to file it from the current vendor guide. Advises only.",
+  "version": "0.1.3",
+  "description": "Read a chat, rank the Projects or notebooks it fits, and draft a title and Project instructions. Shows the clicks to file it only when you ask. Advises only; you make every change.",
   "author": {
     "name": "Saminathan S"
   },
@@ -14,5 +14,8 @@
     "chat",
     "filing"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/sangames/chat-filing-advisor/blob/main/PRIVACY.md",
+  "supportUrl": "https://github.com/sangames/chat-filing-advisor/issues",
+  "documentationUrl": "https://github.com/sangames/chat-filing-advisor#readme"
 }

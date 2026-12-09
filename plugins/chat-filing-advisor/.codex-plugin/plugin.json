@@ -1,7 +1,7 @@
 {
   "name": "chat-filing-advisor",
-  "version": "0.1.2",
-  "description": "Read a chat, rank the Projects it fits, file it with references and Project context, and search a source-linked index. Always the user's choice.",
+  "version": "0.1.3",
+  "description": "Read a chat, rank the Projects or notebooks it fits, and draft a title and Project instructions. Shows the clicks to file it only when you ask. Advises only; you make every change.",
   "license": "MIT",
   "author": {
     "name": "Saminathan S",
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Chat Filing Advisor",
     "shortDescription": "Where should this chat live?",
-    "longDescription": "Reads a chat, ranks the Projects or notebooks it fits, and gives exact filing clicks from the vendor's current help page. It advises only: you make every change, and you can ignore any suggestion. Includes a token-cost estimate and an optional searchable index.",
+    "longDescription": "Reads a chat, ranks the Projects or notebooks it fits, and drafts a title and Project instructions. It shows the filing clicks only when you ask. It advises only: you make every change, and you can ignore any suggestion. Includes a token-cost estimate and an optional searchable index.",
     "developerName": "Saminathan S",
     "category": "Productivity",
     "capabilities": [],
