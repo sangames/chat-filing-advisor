@@ -1,15 +1,15 @@
 # Chat Filing Advisor
 
-Tells you where an AI chat belongs and exactly what to click to file it. It reads a conversation, ranks the Projects (or notebooks) it fits, drafts a title and Project instructions from the chat, then reads the vendor's current help page and gives numbered steps. **It advises only. You make every change.** Works as a skill or instruction set for Claude, ChatGPT, Gemini and Codex.
+Tells you where an AI chat belongs and exactly what to click to file it. It reads a conversation, ranks the Projects (or notebooks) it fits, drafts a title and Project instructions from the chat, then stops. Say `steps` and it gives numbered clicks from built-in, dated steps. It reads no help page unless you ask. **It advises only. You make every change.** Works as a skill or instruction set for Claude, ChatGPT, Gemini and Codex.
 
-> **Note:** click guidance depends on each vendor's help pages and app menus, which change without notice. The skill reads the current page when it can and says so when it cannot. Check its steps against your screen.
+> **Note:** click guidance depends on each vendor's help pages and app menus, which change without notice. The skill shows steps only when you ask, uses built-in clicks with a last-checked date, and reads the current help page only if you ask it to. Check its steps against your screen.
 
 ## What it does
 
 - Reads the whole chat (or what the host shows of it) and finds every topic it covers.
 - Ranks up to three Projects, each with a reason and a High or Medium fit. It proposes a new Project, marked new, when nothing fits.
 - Recommends one home, a title, optional reference notes in other Projects, and draft Project instructions (80 words at most, no secrets).
-- Reads one official help page and gives numbered clicks, all marked **Pending manual** until you report them done.
+- On request (`steps`), gives numbered clicks from built-in steps (dated), all marked **Pending manual** until you report them done.
 - Gives a rough token-cost estimate before and after. Offers an index entry you can search later with `Navigate: ...`.
 - Always lets you choose `ignore this chat`.
 
@@ -33,7 +33,7 @@ No API key or server. Each host runs it under your own account limits.
 
 ## How a run goes
 
-1. **Invoke it on a chat.** The first line is a cost estimate and a reminder that the run counts toward your usage limit. Say `quick` to skip the help-page lookup and use built-in fallback clicks.
+1. **Invoke it on a chat.** The first line is a cost estimate and a reminder that the run counts toward your usage limit. Reply `go`, then `steps` only if you want the clicks. No help page is read unless you ask, which adds about 5,000 tokens.
 2. **One reply** with the ranking and a recommended plan.
 3. **You answer in one line:** `go`, `go` with changes (for example `go, title: Home lab`), or `ignore this chat`. A clear choice accepts the rest of the plan, and the skill says what it assumed.
 4. **You get the clicks**, then tell it what you finished. It marks those **User-reported complete**.
@@ -43,7 +43,7 @@ Example, abridged and paraphrased from test runs (synthetic chats from `demo/cha
 
 ```text
 You:      /chat-filing-advisor   (on CH05: delegation record IDs in runtime logs)
-Advisor:  Estimated cost: about 7,000 to 8,000 tokens ... Reply `quick` to skip the lookup.
+Advisor:  Estimated cost: about 3,000 to 4,000 tokens ... No help page is read unless you ask.
           1. Runtime Enforcement. High fit. Main deliverable is runtime log correlation.
           2. Agent Lineage. High fit. Builds on the delegation-record decision.
           Plan: keep title, home Runtime Enforcement, reference note in Agent Lineage,
