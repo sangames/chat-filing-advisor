@@ -14,5 +14,8 @@
     "chat",
     "filing"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/sangames/chat-filing-advisor/blob/main/PRIVACY.md",
+  "supportUrl": "https://github.com/sangames/chat-filing-advisor/issues",
+  "documentationUrl": "https://github.com/sangames/chat-filing-advisor#readme"
 }
