@@ -1,6 +1,6 @@
 {
   "name": "chat-filing-advisor",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Read a chat, rank the Projects or notebooks it fits, and draft a title and Project instructions. Shows the clicks to file it only when you ask. Advises only; you make every change.",
   "license": "MIT",
   "author": {
@@ -8,10 +8,10 @@
     "url": "https://github.com/sangames"
   },
   "keywords": [
-    "organizer",
     "projects",
+    "organize",
     "chat",
-    "index"
+    "filing"
   ],
   "skills": "./skills/",
   "homepage": "https://github.com/sangames/chat-filing-advisor",
