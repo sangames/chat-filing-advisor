@@ -1,6 +1,0 @@
-{
-  "name": "chat-organizer",
-  "version": "0.1.0",
-  "description": "Turn selected AI conversations into projects and a searchable index.",
-  "skills": "./skills/"
-}
