@@ -54,3 +54,20 @@ class ClaudePluginTests(unittest.TestCase):
         entry = market["plugins"][0]
         self.assertEqual(entry["name"], plugin["name"])
         self.assertTrue((ROOT / entry["source"] / "skills/chat-filing-advisor/SKILL.md").exists())
+
+
+class OpenAIPackageTests(unittest.TestCase):
+    def test_openai_zip_and_manifest(self):
+        subprocess.run([sys.executable, str(ROOT / "build.py")], check=True, capture_output=True)
+        with ZipFile(ROOT / "dist/chat-filing-advisor-openai.zip") as z:
+            names = set(z.namelist())
+            self.assertEqual(names, {".codex-plugin/plugin.json", "skills/chat-filing-advisor/SKILL.md", "assets/icon.png", "LICENSE"})
+            manifest = json.loads(z.read(".codex-plugin/plugin.json"))
+        ui = manifest["interface"]
+        self.assertLessEqual(len(ui["shortDescription"]), 30)
+        self.assertLessEqual(len(ui["displayName"]), 30)
+        for key in ("logo", "composerIcon"):
+            self.assertIn(ui[key].removeprefix("./"), names)
+        self.assertTrue(ui["privacyPolicyURL"].startswith("https://"))
+        self.assertGreaterEqual(len(manifest["keywords"]), 1)
+        self.assertLessEqual(len(manifest["keywords"]), 25)
