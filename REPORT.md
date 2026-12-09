@@ -50,3 +50,7 @@ From a real Claude transcript: three turns passed before any clicks, with repeat
 ## 7. Cost estimates
 
 The skill states an estimated token cost before it starts and an estimated figure when it ends, labeled as estimates, and never a percentage of the user's limit. It cannot see the user's quota or typical spend. Exact figures come from the host (for example the usage page, or the token count Codex prints). Case C01 covers it.
+
+## 8. Ranking eval
+
+`demo/ranking_eval.py`: 8 synthetic chats, top-1 agreement with hand labels 8 of 8 on 2026-12-09. Labels by the author, small set, clear-cut chats. Not a general accuracy claim.
