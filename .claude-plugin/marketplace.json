@@ -7,9 +7,9 @@
     {
       "name": "chat-filing-advisor",
       "source": "./plugins/chat-filing-advisor",
-      "description": "Rank where a chat belongs and get exact filing clicks. Advises only; the user makes every change.",
+      "description": "Rank where a chat belongs and draft a title and Project instructions. Filing clicks on request. Advises only; you make every change.",
       "category": "productivity"
     }
   ],
-  "description": "Chat Filing Advisor: rank where a chat belongs and get exact filing clicks."
+  "description": "Chat Filing Advisor: rank where a chat belongs; filing clicks on request."
 }
