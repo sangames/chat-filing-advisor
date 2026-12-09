@@ -31,6 +31,8 @@ Tells you where an AI chat belongs and exactly what to click to file it. It read
 
 No API key or server. Each host runs it under your own account limits.
 
+**Directory status (2026-12-09).** Submitted to the Anthropic plugin directory (pending review). OpenAI's plugin portal replied "We are not accepting more skills-only submissions at this time" and asked for a terms-of-service URL, so it is not listed there. Codex users can install from this repository as shown above. There is no Google directory for Gems, which are shared by link.
+
 ## How a run goes
 
 1. **Invoke it on a chat.** The first line is a cost estimate and a reminder that the run counts toward your usage limit. Reply `go`, then `steps` only if you want the clicks. No help page is read unless you ask, which adds about 5,000 tokens.
