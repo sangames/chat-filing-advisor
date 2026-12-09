@@ -1,6 +1,6 @@
 # Chat Filing Advisor
 
-A skill that tells you which Project (or notebook) an AI chat belongs in and gives the exact clicks to file it. It reads the conversation, ranks up to three matching Projects with a reason each, drafts a title and Project instructions, then stops. Reply `steps` for numbered clicks. It advises only. You make every change in your own app, and you can always reply `ignore this chat`.
+A skill that tells you which Project (or notebook) an AI chat belongs in and, if you ask, shows the menu steps to file it. It reads the conversation, ranks up to three matching Projects with a reason each, drafts a title and Project instructions, then stops. Reply `steps` for numbered clicks. It advises only. You make every change in your own app, and you can always reply `ignore this chat`.
 
 ## What it runs, sends and fetches
 
