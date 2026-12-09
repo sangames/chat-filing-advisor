@@ -1,6 +1,6 @@
 {
   "name": "chat-filing-advisor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read a chat, rank the Projects it fits, and get the exact clicks to file it from the current vendor guide. Advises only.",
   "author": {
     "name": "Saminathan S"
