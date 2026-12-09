@@ -41,7 +41,7 @@ Rewritten for an advise-only skill in `demo/dfmea.md` (39 cases). Final live run
 1. Try it in each real app on a throwaway account and compare the clicks with the live UI.
 2. Decide whether to add a browser-agent mode (Claude in Chrome) for hosts that have it. Check OpenAI's and Google's terms first.
 3. Confirm the MIT choice and copyright holder.
-4. Nothing is committed.
+4. Anthropic directory: submitted 2026-12-09, awaiting review. OpenAI directory: the portal said "We are not accepting more skills-only submissions at this time" and "Terms of service URL is required." Not listed. Revisit if skills-only submissions reopen, and add `termsOfServiceURL` then. Adding an MCP server only to qualify was rejected: there is no filing action to expose.
 
 ## 6. Speed and usage update (2026-12-09)
 
