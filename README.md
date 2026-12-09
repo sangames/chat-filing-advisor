@@ -19,19 +19,15 @@ There is no separate API key or server. Each host processes the input you supply
 
 All four targets use the same shared workflow and the same name. The skill advises: it ranks where a chat fits, reads the current vendor guide, and tells you what to click. You make the changes.
 
-## Use ChatGPT web
+## How it works
 
-1. Paste the generated instructions into the existing chat. Chat Filing Advisor uses the earlier messages available in that chat. Supply the current sidebar title, location, and existing Project names if asked. To cite the original chat, include its URL from the address bar or an ID you use to identify it.
-2. Accept, edit, or keep the title. Choose one home Project or keep the chat in its current location. You can also approve references as text notes in selected other Projects. Edit, approve, or skip each proposed Project instruction or context change. Choose **Ignore this chat** at invocation or final review to end the run without filing or changing the index.
-3. Review the complete preview and reply **Approve manual plan** if it matches what you want. Follow the pending checklist, using the chat's sidebar menu for **Rename** and **Move to project**, and the affected Projects for approved instructions, context, or references. Report exactly what you completed so the advisor can update the per-action statuses. [ChatGPT Projects help](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
-4. Save the latest Markdown index locally. To reconcile a chat in a saved index, supply that index when filing it again. To search, open a fresh ordinary ChatGPT chat, paste the generated instructions and paste or attach the saved index. Include a question beginning with **Navigate:** in the same message, for example, `Navigate: What did we decide about log retention?`
+1. **Invoke it on a chat.** It tells you up front that it uses part of your plan's usage limit. Say `quick` to skip the help-page lookup and use built-in fallback clicks.
+2. **One reply, ranked.** It shows the top matching Projects (or notebooks) with a reason each, plus a recommended plan: title, home, optional references and draft Project instructions.
+3. **You decide in one line.** Reply `go`, `go` with changes (for example `go, title: Home lab`), or `ignore this chat`. A clear choice accepts the rest of the plan. It states what it assumed.
+4. **You get the clicks.** It reads one official help page and gives numbered steps, all **Pending manual**. Tell it what you finished and it marks those **User-reported complete**.
+5. **Optional index.** Ask it to save an index entry, then paste the index into a fresh chat with `Navigate: ...` to search past decisions.
 
-## Use Codex, Claude, or Gemini
-
-1. Open the conversation in its original app and invoke Chat Filing Advisor. In a Gem, paste the chat and your notebook names. Supply the Project list if the host cannot read it.
-2. Review the ranked suggestions and the proposed title. Choose a home, any references, and edit, approve, or skip each proposed Project text. Choose **Ignore this chat** at the start or before the steps to stop with nothing further.
-3. After you confirm the plan, the skill reads the current official help page and gives numbered clicks, each marked **Pending manual**. Tell it what you finished. It marks only those steps **User-reported complete** and updates the index.
-4. Save the index and supply it to a fresh Navigator chat. Ask about a past decision and check its cited sources.
+Per host: ChatGPT web, paste the generated instructions into the chat. Claude, upload the zip. Codex, install the plugin. Gemini, paste the transcript and your notebook names into the Gem. If a usage limit stops it midway, it leaves a short resume note. Paste that into a new chat to continue.
 
 See [the synthetic acceptance guide](demo/recording.md) and the [DFMEA](demo/dfmea.md). A successful build verifies packaging only. Click guidance depends on each vendor's current help pages, so check it against your app. Keep real transcripts and generated indexes out of the repository.
 

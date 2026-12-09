@@ -31,7 +31,8 @@ class BuildTests(unittest.TestCase):
         for name in ("chat-filing-advisor-gemini.md", "chat-filing-advisor-chatgpt.md"):
             text = (self.dist / name).read_text()
             self.assertIn("Rank", text)
-            self.assertIn("Ignore this chat", text)
+            self.assertIn("ignore this chat", text.lower())
+            self.assertIn("usage limit", text)
 
     def test_manifests_and_license(self):
         plugin = json.loads((ROOT / "plugins/chat-filing-advisor/.codex-plugin/plugin.json").read_text())

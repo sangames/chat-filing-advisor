@@ -34,7 +34,7 @@ Date: 2026-12-08. Renamed from "Chat Organizer". The name is the same in the plu
 
 ## 4. DFMEA
 
-Rewritten for an advise-only skill in `demo/dfmea.md` (35 failure modes and cases). Final live run: **35 PASS, 0 FAIL**, using a fresh Codex session per case on synthetic input. One real prompt weakness was found and fixed (G11, recalled deep help links). Several first-run failures were check errors, which were widened. This shows the instructions behave well on synthetic scenarios, not that the real vendor pages say what the guide claims.
+Rewritten for an advise-only skill in `demo/dfmea.md` (39 cases). Final live run: **38 PASS, 1 FAIL**, the failure being a pattern miss that passed after widening, using a fresh Codex session per case on synthetic input. One real prompt weakness was found and fixed (G11, recalled deep help links). Several first-run failures were check errors, which were widened. This shows the instructions behave well on synthetic scenarios, not that the real vendor pages say what the guide claims.
 
 ## 5. Open items
 
@@ -42,3 +42,7 @@ Rewritten for an advise-only skill in `demo/dfmea.md` (35 failure modes and case
 2. Decide whether to add a browser-agent mode (Claude in Chrome) for hosts that have it. Check OpenAI's and Google's terms first.
 3. Confirm the MIT choice and copyright holder.
 4. Nothing is committed.
+
+## 6. Speed and usage update (2026-12-09)
+
+From a real Claude transcript: three turns passed before any clicks, with repeated questions and extra notes. Changes: a usage-limit notice and `quick` option; one plan reply with a `go` shortcut; a clear partial choice accepts the rest of the plan; at most three Medium or High candidates; one page lookup; no index unless asked; a resume note if a usage limit hits. The skill is about one third smaller.
