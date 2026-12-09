@@ -36,21 +36,24 @@ No API key or server. Each host runs it under your own account limits.
 1. **Invoke it on a chat.** The first line is a cost estimate and a reminder that the run counts toward your usage limit. Reply `go`, then `steps` only if you want the clicks. No help page is read unless you ask, which adds about 5,000 tokens.
 2. **One reply** with the ranking and a recommended plan.
 3. **You answer in one line:** `go`, `go` with changes (for example `go, title: Home lab`), or `ignore this chat`. A clear choice accepts the rest of the plan, and the skill says what it assumed.
-4. **You get the clicks**, then tell it what you finished. It marks those **User-reported complete**.
+4. **Reply `steps` when you want the clicks.** Then tell it what you finished. It marks those **User-reported complete**.
 5. If a usage limit stops it midway, it leaves a short resume note to paste into a new chat.
 
 Example, abridged and paraphrased from test runs (synthetic chats from `demo/chats.md`, Projects Agent Lineage, Runtime Enforcement and Home Lab):
 
 ```text
 You:      /chat-filing-advisor   (on CH05: delegation record IDs in runtime logs)
-Advisor:  Estimated cost: about 3,000 to 4,000 tokens ... No help page is read unless you ask.
+Advisor:  Estimated cost: about 2,000 to 3,000 tokens ... No help page is read unless you ask.
           1. Runtime Enforcement. High fit. Main deliverable is runtime log correlation.
           2. Agent Lineage. High fit. Builds on the delegation-record decision.
           Plan: keep title, home Runtime Enforcement, reference note in Agent Lineage,
           instruction "Include the delegation record ID in allow and deny events."
           Reply `go`, `go` with changes, or `ignore this chat`.
 You:      go
-Advisor:  Steps (Pending manual): 1. Open the chat's menu ... Estimated used: about 8,000 tokens.
+Advisor:  Assumption: you accept the rest of the plan. Reply `steps` to see the clicks.
+          Estimated used: about 3,000 tokens (estimate, not metered).
+You:      steps
+Advisor:  Clicks last checked 2026-12-09. 1. Rename ... (Pending manual) ... Estimated used: about 3,500 tokens.
 ```
 
 ![Demo: cost estimate, ranked plan, go, then steps, in Claude](demo/demo.gif)
@@ -62,7 +65,7 @@ Recorded in Claude on a synthetic chat (version 0.1.2): the cost estimate and ra
 All evaluation uses synthetic chats and runs the shipped instructions in fresh Codex CLI sessions. Nothing here tests the real apps.
 
 - **Ranking eval** (`demo/ranking_eval.py`): 8 chats against hand-labeled expected top Projects, including one that should match none. Result: **8 of 8**. The labels are mine and the chats are fairly clear-cut, so read this as agreement with one labeler on a small set, not general accuracy.
-- **Behavior suite** (`demo/dfmea_checks.py`): 40 cases for ranking, ignoring, injected instructions, secrets, click guidance, cost lines, the index and Navigator, plus the ChatGPT and Gemini wrappers. Last full run 38 of 39 (before the cost case was added), and the one miss was a check that was too strict. See [demo/dfmea.md](demo/dfmea.md).
+- **Behavior suite** (`demo/dfmea_checks.py`): 41 cases for ranking, ignoring, injected instructions, secrets, the `go` then `steps` flow, cost lines, the index and Navigator, plus the ChatGPT and Gemini wrappers. The last full run (38 of 39, before the cost line and the steps-on-request change) had one miss, a check that was too strict. After the steps-on-request change I re-ran 10 cases (R01, R11, R12, R14, R17, R18, C01, G01, G02, G11) and all passed. A full re-run has not been done. See [demo/dfmea.md](demo/dfmea.md).
 - **Build and manifest tests** run in CI. Claude plugin manifests pass `claude plugin validate --profile directory --strict`.
 
 ## Design decisions
